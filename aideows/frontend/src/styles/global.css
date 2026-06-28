@@ -1,0 +1,63 @@
+/* AIDEOWS v2 — Global Styles */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f0f4f8;
+  --s1: #ffffff; --s2: #ffffff; --s3: #f1f5f9;
+  --b1: #d1dce8; --b2: #b8c9db;
+  --txt: #1a2332; --mut: #6b7f96; --dim: #8899aa;
+  --pri: #0080aa; --pri2: #006b8f;
+  --acc: #e85520; --acc2: #f07040;
+  --red: #e8293a; --ora: #e05e10; --yel: #c98a00;
+  --grn: #178a47; --blu: #1070dd; --pur: #6040a8;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+input, select, textarea, button { font-family: 'IBM Plex Sans', sans-serif; }
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c0ccd8; border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .18; }
+}
+@keyframes shimmer {
+  0% { background-position: -500px 0; }
+  100% { background-position: 500px 0; }
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes loadPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,128,170,.25); }
+  50% { box-shadow: 0 0 40px rgba(0,128,170,.55); }
+}
+@keyframes loadFill {
+  0% { width: 0%; }
+  60% { width: 70%; }
+  100% { width: 100%; }
+}
+
+.skel {
+  background: linear-gradient(90deg, #e8edf4 0%, #d8e2ec 50%, #e8edf4 100%);
+  background-size: 500px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+.fade-up { animation: fadeUp .3s ease; }
